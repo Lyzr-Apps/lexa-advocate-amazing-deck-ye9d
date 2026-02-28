@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/utils'
-import { RiSearchLine, RiDeleteBinLine, RiChat3Line, RiCloseLine } from 'react-icons/ri'
+import { RiSearchLine, RiDeleteBinLine, RiChat3Line, RiCloseLine, RiLogoutBoxRLine, RiUserLine } from 'react-icons/ri'
 
 export interface Consultation {
   id: string
@@ -34,6 +34,8 @@ interface ConsultationHistoryProps {
   onNewConsultation: () => void
   sidebarOpen: boolean
   onCloseSidebar: () => void
+  userName?: string
+  onLogout?: () => void
 }
 
 function getUrgencyColor(level: string | undefined): string {
@@ -51,6 +53,8 @@ export default function ConsultationHistory({
   onNewConsultation,
   sidebarOpen,
   onCloseSidebar,
+  userName,
+  onLogout,
 }: ConsultationHistoryProps) {
   const [search, setSearch] = useState('')
 
@@ -138,7 +142,27 @@ export default function ConsultationHistory({
             ))}
           </div>
         </ScrollArea>
-        <div className="p-3 border-t border-border/30">
+        <div className="p-3 border-t border-border/30 space-y-2">
+          {userName && (
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 shrink-0">
+                  <RiUserLine className="w-3.5 h-3.5 text-primary" />
+                </div>
+                <span className="text-xs font-medium truncate">{userName}</span>
+              </div>
+              {onLogout && (
+                <button
+                  onClick={onLogout}
+                  className="p-1.5 rounded-md hover:bg-destructive/10 transition-colors shrink-0"
+                  aria-label="Sign out"
+                  title="Sign out"
+                >
+                  <RiLogoutBoxRLine className="w-4 h-4 text-muted-foreground hover:text-destructive" />
+                </button>
+              )}
+            </div>
+          )}
           <p className="text-[10px] text-muted-foreground text-center leading-relaxed">
             Consultations stored locally on your device
           </p>

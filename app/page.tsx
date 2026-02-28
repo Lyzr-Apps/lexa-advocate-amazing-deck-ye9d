@@ -7,12 +7,14 @@ import { Switch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
 import { RiScales3Line } from 'react-icons/ri'
+import LoginPage from './sections/LoginPage'
 import ConsultationHistory from './sections/ConsultationHistory'
 import ChatArea from './sections/ChatArea'
 import type { Consultation, ChatMessage } from './sections/ConsultationHistory'
 
 const AGENT_ID = '69a28094a96eb35aa78a9cae'
 const STORAGE_KEY = 'lexa-consultations'
+const AUTH_KEY = 'lexa-auth'
 
 interface LegalAdvisorResponse {
   response_type?: string
@@ -198,6 +200,8 @@ function deriveTitle(text: string): string {
 }
 
 export default function Page() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [userName, setUserName] = useState('')
   const [consultations, setConsultations] = useState<Consultation[]>([])
   const [activeId, setActiveId] = useState<string | null>(null)
   const [messages, setMessages] = useState<ChatMessage[]>([])
@@ -213,6 +217,32 @@ export default function Page() {
   useEffect(() => {
     setMounted(true)
     setConsultations(loadConsultations())
+    try {
+      const storedAuth = localStorage.getItem(AUTH_KEY)
+      if (storedAuth) {
+        const parsed = JSON.parse(storedAuth)
+        if (parsed?.name) {
+          setIsAuthenticated(true)
+          setUserName(parsed.name)
+        }
+      }
+    } catch {}
+  }, [])
+
+  const handleLogin = useCallback((name: string) => {
+    setIsAuthenticated(true)
+    setUserName(name)
+    try {
+      localStorage.setItem(AUTH_KEY, JSON.stringify({ name, loggedInAt: new Date().toISOString() }))
+    } catch {}
+  }, [])
+
+  const handleLogout = useCallback(() => {
+    setIsAuthenticated(false)
+    setUserName('')
+    try {
+      localStorage.removeItem(AUTH_KEY)
+    } catch {}
   }, [])
 
   useEffect(() => {
@@ -370,6 +400,14 @@ export default function Page() {
     )
   }
 
+  if (!isAuthenticated) {
+    return (
+      <ErrorBoundary>
+        <LoginPage onLogin={handleLogin} />
+      </ErrorBoundary>
+    )
+  }
+
   return (
     <ErrorBoundary>
       <div className="min-h-screen h-screen flex bg-background text-foreground overflow-hidden">
@@ -381,6 +419,8 @@ export default function Page() {
           onNewConsultation={startNewConsultation}
           sidebarOpen={sidebarOpen}
           onCloseSidebar={() => setSidebarOpen(false)}
+          userName={userName}
+          onLogout={handleLogout}
         />
 
         <div className="flex-1 flex flex-col min-w-0 relative">
