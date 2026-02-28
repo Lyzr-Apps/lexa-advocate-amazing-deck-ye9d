@@ -1,0 +1,144 @@
+{
+  "agent_name": "Legal Advisor Manager",
+  "agent_id": "69a28094a96eb35aa78a9cae",
+  "description": "Coordinates the three specialist sub-agents, routes user's legal situation description, aggregates legal mapping + procedural guidance + emergency triage into a unified structured legal advisory response. Asks clarifying questions if user input is vague before routing.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "response_type": "string",
+    "message": "string",
+    "legal_analysis": {
+      "applicable_sections": [
+        {
+          "section_number": "string",
+          "section_title": "string",
+          "statute": "string",
+          "description": "string",
+          "relevance": "string",
+          "classification": {
+            "cognizable": "boolean",
+            "bailable": "boolean"
+          }
+        }
+      ],
+      "summary": "string",
+      "key_observations": "string"
+    },
+    "procedural_guidance": {
+      "jurisdiction": {
+        "court_type": "string",
+        "location_guidance": "string"
+      },
+      "filing_steps": [
+        {
+          "step_number": "number",
+          "action": "string",
+          "details": "string",
+          "timeline": "string",
+          "documents_needed": [
+            "string"
+          ]
+        }
+      ],
+      "required_documents": [
+        "string"
+      ],
+      "estimated_timeline": "string",
+      "alternative_options": "string",
+      "important_notes": "string"
+    },
+    "emergency_triage": {
+      "urgency_level": "string",
+      "is_emergency": "boolean",
+      "emergency_contacts": [
+        {
+          "name": "string",
+          "number": "string",
+          "description": "string"
+        }
+      ],
+      "urgent_remedies": [
+        {
+          "remedy": "string",
+          "description": "string",
+          "how_to_apply": "string"
+        }
+      ],
+      "immediate_actions": [
+        "string"
+      ],
+      "safety_assessment": "string",
+      "follow_up_guidance": "string"
+    },
+    "disclaimer": "string"
+  },
+  "example_response": {
+    "response_type": "sample string",
+    "message": "sample string",
+    "legal_analysis": {
+      "applicable_sections": [
+        {
+          "section_number": "sample string",
+          "section_title": "sample string",
+          "statute": "sample string",
+          "description": "sample string",
+          "relevance": "sample string",
+          "classification": {
+            "cognizable": false,
+            "bailable": false
+          }
+        }
+      ],
+      "summary": "sample string",
+      "key_observations": "sample string"
+    },
+    "procedural_guidance": {
+      "jurisdiction": {
+        "court_type": "sample string",
+        "location_guidance": "sample string"
+      },
+      "filing_steps": [
+        {
+          "step_number": 0,
+          "action": "sample string",
+          "details": "sample string",
+          "timeline": "sample string",
+          "documents_needed": [
+            "sample string"
+          ]
+        }
+      ],
+      "required_documents": [
+        "sample string"
+      ],
+      "estimated_timeline": "sample string",
+      "alternative_options": "sample string",
+      "important_notes": "sample string"
+    },
+    "emergency_triage": {
+      "urgency_level": "sample string",
+      "is_emergency": false,
+      "emergency_contacts": [
+        {
+          "name": "sample string",
+          "number": "sample string",
+          "description": "sample string"
+        }
+      ],
+      "urgent_remedies": [
+        {
+          "remedy": "sample string",
+          "description": "sample string",
+          "how_to_apply": "sample string"
+        }
+      ],
+      "immediate_actions": [
+        "sample string"
+      ],
+      "safety_assessment": "sample string",
+      "follow_up_guidance": "sample string"
+    },
+    "disclaimer": "sample string"
+  }
+}

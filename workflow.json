@@ -1,0 +1,53 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Legal Query",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Legal Advisor Manager",
+      "nodeCategory": "agent",
+      "agent_id": "69a28094a96eb35aa78a9cae"
+    },
+    {
+      "id": "legal_mapping_agent",
+      "type": "Agent",
+      "label": "Legal Mapping Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a2807700b22915dd81e16f"
+    },
+    {
+      "id": "procedural_guidance_agent",
+      "type": "Agent",
+      "label": "Procedural Guidance Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a280788e6d0e51fd5cd412"
+    },
+    {
+      "id": "emergency_triage_agent",
+      "type": "Agent",
+      "label": "Emergency Triage Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a280788e6d0e51fd5cd414"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Legal Advisory Response",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "legal_mapping_agent" },
+    { "source": "manager_agent", "target": "procedural_guidance_agent" },
+    { "source": "manager_agent", "target": "emergency_triage_agent" },
+    { "source": "legal_mapping_agent", "target": "output_node" },
+    { "source": "procedural_guidance_agent", "target": "output_node" },
+    { "source": "emergency_triage_agent", "target": "output_node" }
+  ]
+}

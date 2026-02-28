@@ -1,0 +1,56 @@
+{
+  "agent_name": "Emergency Triage Agent",
+  "agent_id": "69a280788e6d0e51fd5cd414",
+  "description": "Assesses urgency level of the legal situation. For emergency cases (domestic violence, custodial abuse, immediate threats), surfaces emergency helpline numbers, urgent legal remedies (protection orders, emergency bail), and immediate action steps the user should take.",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "EmergencyTriageResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "urgency_level": { "type": "string" },
+          "is_emergency": { "type": "boolean" },
+          "emergency_contacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "number": { "type": "string" },
+                "description": { "type": "string" }
+              },
+              "required": ["name", "number", "description"],
+              "additionalProperties": false
+            }
+          },
+          "urgent_remedies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "remedy": { "type": "string" },
+                "description": { "type": "string" },
+                "how_to_apply": { "type": "string" }
+              },
+              "required": ["remedy", "description", "how_to_apply"],
+              "additionalProperties": false
+            }
+          },
+          "immediate_actions": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "safety_assessment": { "type": "string" },
+          "follow_up_guidance": { "type": "string" }
+        },
+        "required": ["urgency_level", "is_emergency", "emergency_contacts", "urgent_remedies", "immediate_actions", "safety_assessment", "follow_up_guidance"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

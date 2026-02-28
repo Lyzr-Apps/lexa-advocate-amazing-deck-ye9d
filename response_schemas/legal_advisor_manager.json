@@ -1,0 +1,140 @@
+{
+  "agent_name": "Legal Advisor Manager",
+  "agent_id": "69a28094a96eb35aa78a9cae",
+  "description": "Coordinates the three specialist sub-agents, routes user's legal situation description, aggregates legal mapping + procedural guidance + emergency triage into a unified structured legal advisory response.",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "LegalAdvisorResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "response_type": { "type": "string" },
+          "message": { "type": "string" },
+          "legal_analysis": {
+            "type": "object",
+            "properties": {
+              "applicable_sections": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "section_number": { "type": "string" },
+                    "section_title": { "type": "string" },
+                    "statute": { "type": "string" },
+                    "description": { "type": "string" },
+                    "relevance": { "type": "string" },
+                    "classification": {
+                      "type": "object",
+                      "properties": {
+                        "cognizable": { "type": "boolean" },
+                        "bailable": { "type": "boolean" }
+                      },
+                      "required": ["cognizable", "bailable"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["section_number", "section_title", "statute", "description", "relevance", "classification"],
+                  "additionalProperties": false
+                }
+              },
+              "summary": { "type": "string" },
+              "key_observations": { "type": "string" }
+            },
+            "required": ["applicable_sections", "summary", "key_observations"],
+            "additionalProperties": false
+          },
+          "procedural_guidance": {
+            "type": "object",
+            "properties": {
+              "jurisdiction": {
+                "type": "object",
+                "properties": {
+                  "court_type": { "type": "string" },
+                  "location_guidance": { "type": "string" }
+                },
+                "required": ["court_type", "location_guidance"],
+                "additionalProperties": false
+              },
+              "filing_steps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "step_number": { "type": "number" },
+                    "action": { "type": "string" },
+                    "details": { "type": "string" },
+                    "timeline": { "type": "string" },
+                    "documents_needed": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    }
+                  },
+                  "required": ["step_number", "action", "details", "timeline", "documents_needed"],
+                  "additionalProperties": false
+                }
+              },
+              "required_documents": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "estimated_timeline": { "type": "string" },
+              "alternative_options": { "type": "string" },
+              "important_notes": { "type": "string" }
+            },
+            "required": ["jurisdiction", "filing_steps", "required_documents", "estimated_timeline", "alternative_options", "important_notes"],
+            "additionalProperties": false
+          },
+          "emergency_triage": {
+            "type": "object",
+            "properties": {
+              "urgency_level": { "type": "string" },
+              "is_emergency": { "type": "boolean" },
+              "emergency_contacts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": { "type": "string" },
+                    "number": { "type": "string" },
+                    "description": { "type": "string" }
+                  },
+                  "required": ["name", "number", "description"],
+                  "additionalProperties": false
+                }
+              },
+              "urgent_remedies": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "remedy": { "type": "string" },
+                    "description": { "type": "string" },
+                    "how_to_apply": { "type": "string" }
+                  },
+                  "required": ["remedy", "description", "how_to_apply"],
+                  "additionalProperties": false
+                }
+              },
+              "immediate_actions": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "safety_assessment": { "type": "string" },
+              "follow_up_guidance": { "type": "string" }
+            },
+            "required": ["urgency_level", "is_emergency", "emergency_contacts", "urgent_remedies", "immediate_actions", "safety_assessment", "follow_up_guidance"],
+            "additionalProperties": false
+          },
+          "disclaimer": { "type": "string" }
+        },
+        "required": ["response_type", "message", "legal_analysis", "procedural_guidance", "emergency_triage", "disclaimer"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

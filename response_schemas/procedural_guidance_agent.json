@@ -1,0 +1,56 @@
+{
+  "agent_name": "Procedural Guidance Agent",
+  "agent_id": "69a280788e6d0e51fd5cd412",
+  "description": "Determines the correct legal procedures - which court has jurisdiction, how and where to file complaints/petitions, required documentation, timelines, and step-by-step process for the user to follow based on identified legal sections.",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "ProceduralGuidanceResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "jurisdiction": {
+            "type": "object",
+            "properties": {
+              "court_type": { "type": "string" },
+              "location_guidance": { "type": "string" }
+            },
+            "required": ["court_type", "location_guidance"],
+            "additionalProperties": false
+          },
+          "filing_steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "step_number": { "type": "number" },
+                "action": { "type": "string" },
+                "details": { "type": "string" },
+                "timeline": { "type": "string" },
+                "documents_needed": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                }
+              },
+              "required": ["step_number", "action", "details", "timeline", "documents_needed"],
+              "additionalProperties": false
+            }
+          },
+          "required_documents": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "estimated_timeline": { "type": "string" },
+          "alternative_options": { "type": "string" },
+          "important_notes": { "type": "string" }
+        },
+        "required": ["jurisdiction", "filing_steps", "required_documents", "estimated_timeline", "alternative_options", "important_notes"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

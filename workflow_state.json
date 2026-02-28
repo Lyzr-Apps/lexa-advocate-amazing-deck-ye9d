@@ -1,0 +1,55 @@
+{
+  "app_name": "Lexa AI Legal Advocate Platform",
+  "agents": {
+    "manager_agent": {
+      "agent_id": "69a28094a96eb35aa78a9cae",
+      "name": "Legal Advisor Manager",
+      "type": "manager",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "managed_agents": [
+        "69a2807700b22915dd81e16f",
+        "69a280788e6d0e51fd5cd412",
+        "69a280788e6d0e51fd5cd414"
+      ]
+    },
+    "legal_mapping_agent": {
+      "agent_id": "69a2807700b22915dd81e16f",
+      "name": "Legal Mapping Agent",
+      "type": "sub_agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "has_knowledge_base": true
+    },
+    "procedural_guidance_agent": {
+      "agent_id": "69a280788e6d0e51fd5cd412",
+      "name": "Procedural Guidance Agent",
+      "type": "sub_agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "has_knowledge_base": true
+    },
+    "emergency_triage_agent": {
+      "agent_id": "69a280788e6d0e51fd5cd414",
+      "name": "Emergency Triage Agent",
+      "type": "sub_agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "has_knowledge_base": true
+    }
+  },
+  "knowledge_base": {
+    "rag_id": "69a28043f572c99c0ffbe5c1",
+    "rag_name": "indianlegalframeworkkbzoxd",
+    "display_name": "indian_legal_framework_kb",
+    "description": "Comprehensive Indian legal framework specification including IPC/BNS sections, procedural remedies, emergency protocols, court jurisdictions, and legal advocacy guidelines for Lexa AI",
+    "ingested_files": [
+      {
+        "filename": "Lexa_AI_Legal_Advocate_Specification.docx",
+        "url": "https://asset.lyzr.app/vEbN12h5"
+      }
+    ]
+  },
+  "workflow_pattern": "manager-subagent",
+  "primary_agent_id": "69a28094a96eb35aa78a9cae"
+}
